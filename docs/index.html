@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NightFall Documentation</title>
+    <style>
+      :root {
+        --lit: #34502a;
+        --dark: #0f1a10;
+        --cream: #f0e6d2;
+      }
+
+      html {
+        min-height: 100%;
+        background: var(--dark) radial-gradient(circle 720px at 50% 200px, var(--lit), var(--dark)) no-repeat;
+      }
+
+      body {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 64px 24px;
+        color: var(--cream);
+        font-family: Verdana, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      h1 {
+        margin: 24px 0 12px;
+        font-size: 40px;
+        line-height: 1.1;
+      }
+
+      h2 {
+        margin: 40px 0 12px;
+        font-size: 22px;
+        line-height: 1.3;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: var(--cream);
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 8px;
+      }
+
+      li a {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="../index.html">&larr; Back to Nightfall</a></p>
+
+    <h1>Documentation</h1>
+    <p>Generated with DDoc from the comments in our source code, one page per module.</p>
+
+    <h2>Core</h2>
+    <ul>
+      <li><a href="app.html">app</a>: the entry point that starts the game.</li>
+      <li><a href="gameapplication.html">gameapplication</a>: the game loop. Opens the window, reads the keyboard, and runs update and render about 60 times a second.</li>
+      <li><a href="resourcemanager.html">resourcemanager</a>: loads everything listed in game.json (textures, animations, sounds, levels) once, and hands it out by name.</li>
+      <li><a href="level.html">level</a>: loading, making and saving level files. The game and the editor both use it, so they always agree on the format.</li>
+      <li><a href="vec2.html">vec2</a>: 2D vector math (course starter code).</li>
+      <li><a href="sdl_abstraction.html">sdl_abstraction</a>: loads the SDL library at startup (course starter code).</li>
+    </ul>
+
+    <h2>Scene system</h2>
+    <ul>
+      <li><a href="scene.html">scene</a>: every screen in the game (title, islands, win) is a Scene with a tree of GameObjects and a camera.</li>
+      <li><a href="gameobject.html">gameobject</a>: the things in a scene. Each has components, scripts, and child objects.</li>
+      <li><a href="component.html">component</a>: the base of every component, the building blocks you attach to a GameObject.</li>
+      <li><a href="transform.html">transform</a>: position, size and angle, relative to the parent object.</li>
+      <li><a href="texture.html">texture</a>: drawing an image on an object.</li>
+      <li><a href="animation.html">animation</a>: flipping through the frames of a sprite sheet.</li>
+      <li><a href="light.html">light</a>: anything that glows.</li>
+      <li><a href="colorrect.html">colorrect</a>: a plain colored box, a placeholder for when art doesn't load.</li>
+      <li><a href="script.html">script</a>: the custom behavior for one kind of object.</li>
+      <li><a href="factory.html">factory</a>: turns each object in a level file into a real GameObject with the right parts.</li>
+    </ul>
+
+    <h2>World and lighting</h2>
+    <ul>
+      <li><a href="tilemap.html">tilemap</a>: the island's grid of tiles. Draws them, and answers "can I walk here?" and "does this block light?"</li>
+      <li><a href="lightmap.html">lightmap</a>: the darkness. A light map laid over each island every frame, built from every light's line of sight.</li>
+      <li><a href="camera.html">camera</a>: which part of the island the window is looking at.</li>
+    </ul>
+
+    <h2>Game</h2>
+    <ul>
+      <li><a href="sceneflow.html">sceneflow</a>: which scene comes next. Turns a scene's name into the scene itself.</li>
+      <li><a href="menuscene.html">menuscene</a>: the title and win screens.</li>
+      <li><a href="islandscene.html">islandscene</a>: the main gameplay scene, built entirely from a level file.</li>
+      <li><a href="playerscript.html">playerscript</a>: everything the player does: walking on the tile grid, burning oil, and holding the lantern.</li>
+      <li><a href="flarescript.html">flarescript</a>: what a lit flare does.</li>
+      <li><a href="gamestate.html">gamestate</a>: numbers a scene can keep track of for the HUD.</li>
+    </ul>
+
+    <h2>Level editor</h2>
+    <ul>
+      <li><a href="editorapp.html">editorapp</a>: the level editor, a separate program built from the same code.</li>
+    </ul>
+  </body>
+</html>
